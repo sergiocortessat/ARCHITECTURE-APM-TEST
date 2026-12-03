@@ -12,3 +12,10 @@ apm_modules/
 .claude/
 .cursor/
 .codex/
+.opencode/
+
+tsconfig.tsbuildinfo
+.DS_Store
+
+# setup-sandbox: configuración personal del sandbox, no se versiona
+opencode.json

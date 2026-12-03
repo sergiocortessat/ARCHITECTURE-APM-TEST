@@ -5,11 +5,10 @@ description: APM project for ARCHITECTURE-APM-TEST
 # Resolution order: --target flag > this field > 'apm config set target'
 # > auto-detect from filesystem.
 # Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, windsurf
-targets:
-  - claude
+targets: [claude, opencode, cursor]
 dependencies:
   apm:
-    - sergiocortessat/delivery-workflow#v1.3.0-fix.1
+    - sergiocortessat/delivery-workflow#233-feat-minimal-sandbox-skills
   mcp: []
 includes: auto
 scripts: {}
