@@ -135,4 +135,19 @@ describe("rooms form and list", () => {
     expect(screen.getByText("La descripción no puede superar los 500 caracteres")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Crear sala" })).toBeTruthy();
   });
+
+  it("explains how to proceed when no rooms have been registered", async () => {
+    await renderHome([]);
+    expect(screen.getByText("Aún no hay salas registradas. Añade la primera desde el formulario.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Crear sala" })).toBeTruthy();
+  });
+
+  it("offers a reload action when the room list cannot be loaded", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const ui = await HomePage({ searchParams: Promise.resolve({}) });
+    render(ui);
+
+    expect(screen.getByRole("alert").textContent).toContain("Comprueba que el servidor esté en marcha");
+    expect(screen.getByRole("link", { name: "Volver a cargar" }).getAttribute("href")).toBe("/");
+  });
 });
