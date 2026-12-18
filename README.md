@@ -9,10 +9,8 @@ Aplicación para crear salas de reuniones y reservarlas por franjas horarias.
 
 ```bash
 cd backend
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+uv sync
+uv run dev
 ```
 
 La API queda en `http://localhost:8000` (documentación en `/docs`).
