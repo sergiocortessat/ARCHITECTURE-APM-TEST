@@ -8,7 +8,7 @@ description: APM project for ARCHITECTURE-APM-TEST
 targets: [claude, opencode, cursor]
 dependencies:
   apm:
-    - sergiocortessat/delivery-workflow#233-feat-minimal-sandbox-skills
+    - venturars/delivery-workflow
   mcp: []
 includes: auto
 scripts: {}

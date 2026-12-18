@@ -12,6 +12,8 @@ apm_modules/
 .claude/
 .cursor/
 .codex/
+# TypeScript incremental build info
+*.tsbuildinfo
 .opencode/
 
 tsconfig.tsbuildinfo
