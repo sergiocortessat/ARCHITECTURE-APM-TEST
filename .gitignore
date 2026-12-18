@@ -14,3 +14,10 @@ apm_modules/
 .codex/
 # TypeScript incremental build info
 *.tsbuildinfo
+.opencode/
+
+tsconfig.tsbuildinfo
+.DS_Store
+
+# setup-sandbox: configuración personal del sandbox, no se versiona
+opencode.json
