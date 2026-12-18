@@ -39,6 +39,10 @@ a:hover {
   color: var(--accent-hover);
 }
 
+a:active {
+  color: var(--accent-hover);
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -92,6 +96,10 @@ textarea:focus-visible {
 .primary-nav a:hover {
   background: #f0f3ef;
   color: var(--ink);
+}
+
+.primary-nav a:active {
+  background: #dde7df;
 }
 
 .primary-nav a[aria-current="page"] {
@@ -253,6 +261,18 @@ h2 {
   resize: vertical;
 }
 
+.field input:hover:not(:disabled),
+.field select:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.field input:active:not(:disabled),
+.field select:active:not(:disabled),
+.field textarea:active:not(:disabled) {
+  border-color: var(--accent);
+}
+
 .field input::placeholder,
 .field textarea::placeholder {
   color: #64736c;
@@ -290,6 +310,10 @@ h2 {
   color: white;
 }
 
+.button-primary:active:not(:disabled) {
+  background: #163f34;
+}
+
 .button:disabled {
   cursor: not-allowed;
   opacity: 0.62;
@@ -305,6 +329,10 @@ h2 {
   background: #f2f4f1;
   border-color: #9ca9a1;
   color: var(--ink);
+}
+
+.button-secondary:active {
+  background: #e5e9e5;
 }
 
 .feedback,
