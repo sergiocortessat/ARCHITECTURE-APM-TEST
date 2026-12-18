@@ -29,41 +29,65 @@ export default async function HomePage({
   }
 
   return (
-    <main>
-      <h1>Salas</h1>
-      {loadError && <p style={{ color: "crimson" }}>{loadError}</p>}
-      {rooms.length === 0 && !loadError ? (
-        <p>Todavía no hay salas.</p>
-      ) : (
-        <ul>
-          {rooms.map((room) => (
-            <li key={room.id}>
-              <strong>
-                <Link href={`/rooms/${room.id}`}>{room.name}</Link>
-              </strong> — {room.capacity} personas
-              {room.description && <p>{room.description}</p>}
-            </li>
-          ))}
-        </ul>
-      )}
+    <main className="app-main">
+      <div className="page-intro">
+        <h1>Encuentra una sala</h1>
+        <p>Consulta los espacios registrados o añade una sala para tu equipo.</p>
+      </div>
 
-      <h2>Nueva sala</h2>
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
-      <form action={createRoom} style={{ display: "grid", gap: 8, maxWidth: 320 }}>
-        <label>
-          Nombre
-          <input name="name" required />
-        </label>
-        <label>
-          Capacidad
-          <input name="capacity" type="number" min={1} required />
-        </label>
-        <label>
-          Descripción (opcional)
-          <textarea name="description" maxLength={500} />
-        </label>
-        <button type="submit">Crear sala</button>
-      </form>
+      <div className="home-layout">
+        <section aria-labelledby="rooms-heading">
+          <div className="section-heading">
+            <h2 id="rooms-heading">Salas registradas</h2>
+            {!loadError && <p>{rooms.length} {rooms.length === 1 ? "sala" : "salas"}</p>}
+          </div>
+
+          {loadError ? (
+            <div className="form-stack">
+              <p className="feedback feedback-error" role="alert">{loadError}. Comprueba que el servidor esté en marcha.</p>
+              <a className="button button-secondary" href="/">Volver a cargar</a>
+            </div>
+          ) : rooms.length === 0 ? (
+            <div className="empty-state">
+              <p>Aún no hay salas registradas. Añade la primera desde el formulario.</p>
+            </div>
+          ) : (
+            <ul className="room-grid">
+              {rooms.map((room) => (
+                <li className="room-card" key={room.id}>
+                  <h3>
+                    <Link href={`/rooms/${room.id}`}>{room.name}</Link>
+                  </h3>
+                  <span className="room-capacity">Capacidad: {room.capacity} personas</span>
+                  {room.description && <p className="room-description">{room.description}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="room-form-panel" aria-labelledby="create-room-heading">
+          <h2 id="create-room-heading">Añadir una sala</h2>
+          <p>Registra un espacio para que otras personas puedan reservarlo.</p>
+          {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+          <form action={createRoom} className="form-stack">
+            <div className="field">
+              <label htmlFor="room-name">Nombre</label>
+              <input id="room-name" name="name" autoComplete="off" required />
+            </div>
+            <div className="field">
+              <label htmlFor="room-capacity">Capacidad</label>
+              <input id="room-capacity" name="capacity" type="number" min={1} required />
+            </div>
+            <div className="field">
+              <label htmlFor="room-description">Descripción (opcional)</label>
+              <textarea id="room-description" name="description" maxLength={500} />
+              <p className="field-hint">Hasta 500 caracteres.</p>
+            </div>
+            <button className="button button-primary" type="submit">Crear sala</button>
+          </form>
+        </section>
+      </div>
     </main>
   );
 }

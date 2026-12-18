@@ -29,18 +29,28 @@ export default async function RoomDetailPage({
   }
 
   return (
-    <main>
-      <p>
+    <main className="app-main room-detail-page">
+      <p className="back-link">
         <Link href="/">Volver a las salas</Link>
       </p>
       {room ? (
         <>
           <h1>{room.name}</h1>
-          <p>{room.capacity} personas</p>
-          {room.description && <p>{room.description}</p>}
+          <p className="room-capacity">{room.capacity} personas</p>
+          {room.description && <p className="room-detail-description">{room.description}</p>}
+          <Link className="button button-primary" href="/bookings">Reservar una sala</Link>
         </>
       ) : (
-        <p>{message}</p>
+        <div className="form-stack">
+          <p className={message === "Sala no encontrada" ? "empty-state" : "feedback feedback-error"} role="alert">
+            {message}
+          </p>
+          {message === "Sala no encontrada" ? (
+            <Link className="button button-secondary" href="/">Ver salas</Link>
+          ) : (
+            <a className="button button-secondary" href={`/rooms/${encodeURIComponent(id)}`}>Volver a cargar</a>
+          )}
+        </div>
       )}
     </main>
   );

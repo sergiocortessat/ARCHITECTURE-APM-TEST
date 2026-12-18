@@ -1,0 +1,503 @@
+:root {
+  color-scheme: light;
+  --page: #f3f2ec;
+  --surface: #ffffff;
+  --ink: #20312d;
+  --muted: #52615b;
+  --line: #d7ded8;
+  --accent: #21624f;
+  --accent-hover: #194d3e;
+  --focus: #a64e2d;
+  --error: #9c3029;
+  --success: #20583e;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+a:active {
+  color: var(--accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1120px;
+  min-height: 76px;
+  padding: 12px 28px;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.primary-nav {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.primary-nav a {
+  align-items: center;
+  border-radius: 7px;
+  color: var(--muted);
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0 14px;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.primary-nav a:hover {
+  background: #f0f3ef;
+  color: var(--ink);
+}
+
+.primary-nav a:active {
+  background: #dde7df;
+}
+
+.primary-nav a[aria-current="page"] {
+  background: #e8eee9;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.app-main {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 54px 28px 80px;
+}
+
+.page-intro {
+  margin-bottom: 30px;
+  max-width: 650px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.page-intro p,
+.section-heading p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.home-layout {
+  align-items: start;
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+}
+
+.section-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-heading p {
+  font-size: 0.92rem;
+}
+
+.room-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.room-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+  padding: 20px;
+}
+
+.room-card h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.room-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.room-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.room-capacity {
+  color: var(--muted);
+  display: block;
+  font-size: 0.93rem;
+  margin-bottom: 10px;
+}
+
+.room-description {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.room-form-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.room-form-panel > p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.form-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 620;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--surface);
+  border: 1px solid #75847c;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  min-height: 46px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.field input:hover:not(:disabled),
+.field select:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.field input:active:not(:disabled),
+.field select:active:not(:disabled),
+.field textarea:active:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #64736c;
+  opacity: 1;
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin: 0;
+}
+
+.button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 650;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: white;
+}
+
+.button-primary:active:not(:disabled) {
+  background: #163f34;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.button-secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.button-secondary:hover {
+  background: #f2f4f1;
+  border-color: #9ca9a1;
+  color: var(--ink);
+}
+
+.button-secondary:active {
+  background: #e5e9e5;
+}
+
+.feedback,
+.empty-state {
+  border-radius: 7px;
+  margin: 0;
+  padding: 14px 16px;
+}
+
+.feedback-error {
+  background: #fff1ef;
+  border: 1px solid #e8c4bf;
+  color: var(--error);
+}
+
+.feedback-success {
+  background: #edf5ef;
+  border: 1px solid #c5d9c9;
+  color: var(--success);
+}
+
+.empty-state {
+  background: #ebece5;
+  color: var(--muted);
+}
+
+.loading-state {
+  color: var(--muted);
+}
+
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+.inline-link {
+  display: inline-block;
+  font-weight: 650;
+  margin-top: 10px;
+}
+
+.room-detail-page {
+  max-width: 760px;
+}
+
+.back-link {
+  margin-bottom: 28px;
+}
+
+.room-detail-page h1 {
+  margin-bottom: 14px;
+}
+
+.room-detail-page > .room-capacity {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.room-detail-description {
+  color: var(--muted);
+  margin-bottom: 28px;
+  max-width: 640px;
+  overflow-wrap: anywhere;
+}
+
+.booking-page {
+  max-width: 760px;
+}
+
+.booking-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: 26px;
+  padding: 26px;
+}
+
+.booking-form fieldset {
+  border: 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.booking-form .field:first-child,
+.booking-form .button {
+  grid-column: 1 / -1;
+}
+
+.booking-form fieldset:disabled {
+  opacity: 0.62;
+}
+
+.booking-form fieldset:disabled .field input,
+.booking-form fieldset:disabled .field select {
+  cursor: not-allowed;
+}
+
+.booking-feedback {
+  margin-top: 16px;
+}
+
+.booking-status {
+  color: var(--muted);
+  margin: 18px 0 0;
+}
+
+.booking-page .page-intro {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .site-header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 20px 10px;
+  }
+
+  .primary-nav {
+    gap: 4px;
+    width: 100%;
+  }
+
+  .primary-nav a {
+    padding: 0 12px;
+  }
+
+  .app-main {
+    padding: 38px 20px 56px;
+  }
+
+  .home-layout {
+    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room-form-panel,
+  .booking-form {
+    padding: 20px;
+  }
+
+  .booking-form fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-form .field,
+  .booking-form .button {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

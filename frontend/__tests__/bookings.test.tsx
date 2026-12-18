@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import BookingsPage from "@/app/bookings/page";
 import { POST } from "@/app/api/bookings/route";
@@ -6,6 +6,7 @@ import { POST } from "@/app/api/bookings/route";
 const ROOM_ID = "7f1c2a9e-4b9d-4c55-9a0e-2a6f1d3b8c11";
 
 afterEach(() => {
+  cleanup();
   vi.unstubAllGlobals();
 });
 
@@ -33,6 +34,28 @@ describe("BookingsPage", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toBe("La fecha de fin debe ser posterior a la de inicio");
     expect(fetchMock).not.toHaveBeenCalledWith("/api/bookings", expect.anything());
+  });
+
+  it("explains how to proceed when no rooms have been registered", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([])));
+
+    render(<BookingsPage />);
+
+    expect(await screen.findByText("No hay salas registradas para reservar.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Añadir una sala" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("button", { name: "Reservar" })).toHaveProperty("disabled", true);
+  });
+
+  it("shows a retry action when rooms cannot be loaded", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({}, { status: 503 })));
+
+    render(<BookingsPage />);
+
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "No se pudieron cargar las salas. Comprueba que el servidor esté en marcha.",
+    );
+    expect(screen.getByRole("link", { name: "Volver a cargar" }).getAttribute("href")).toBe("/bookings");
+    expect(screen.getByRole("button", { name: "Reservar" })).toHaveProperty("disabled", true);
   });
 });
 
